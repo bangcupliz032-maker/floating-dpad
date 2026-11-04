@@ -173,29 +173,40 @@ class DpadView(
         val entries: List<Pair<Slot, Pair<Int, Int>>>,
     )
 
-    private fun slotLayout(): SlotLayout {
-        if (config.collapsed) {
-            return SlotLayout(1, 1, listOf(Slot.Bubble to (0 to 0)))
-        }
-        return when (config.preset) {
-            Prefs.Preset.CROSS -> {
-                val entries = buildList<Pair<Slot, Pair<Int, Int>>> {
-                    if (!config.locked) add(Slot.Handle to (0 to 0))
-                    add(Slot.Key(DpadButton.UP) to (1 to 0))
-                    add(Slot.Collapse to (2 to 0))
-                    add(Slot.Key(DpadButton.LEFT) to (0 to 1))
-                    add(Slot.Key(DpadButton.SELECT) to (1 to 1))
-                    add(Slot.Key(DpadButton.RIGHT) to (2 to 1))
-                    add(Slot.Key(DpadButton.BACK) to (0 to 2))
-                    add(Slot.Key(DpadButton.DOWN) to (1 to 2))
-                }
-                SlotLayout(3, 3, entries)
+    
+
+private fun slotLayout(): SlotLayout {
+    if (config.collapsed) {
+        return SlotLayout(1, 1, listOf(Slot.Bubble to (0 to 0)))
+    }
+
+    return when (config.preset) {
+        Prefs.Preset.CROSS -> {
+            val entries = buildList<Pair<Slot, Pair<Int, Int>>> {
+                if (!config.locked) add(Slot.Handle to (0 to 0))
+
+                add(Slot.Key(DpadButton.UP) to (1 to 0))
+                add(Slot.Collapse to (2 to 0))
+
+                add(Slot.Key(DpadButton.LEFT) to (0 to 1))
+                add(Slot.Key(DpadButton.SELECT) to (1 to 1))
+                add(Slot.Key(DpadButton.RIGHT) to (2 to 1))
+
+                add(Slot.Key(DpadButton.BACK) to (0 to 2))
+                add(Slot.Key(DpadButton.DOWN) to (1 to 2))
+
+                // TAMBAHAN TOMBOL O
+                add(Slot.Key(DpadButton.O) to (2 to 2))
             }
 
-            Prefs.Preset.ROW -> linear(horizontal = true)
-            Prefs.Preset.COLUMN -> linear(horizontal = false)
+            SlotLayout(3, 3, entries)
         }
+
+        Prefs.Preset.ROW -> linear(horizontal = true)
+        Prefs.Preset.COLUMN -> linear(horizontal = false)
     }
+}
+
 
     /** ROW and COLUMN pack the same ordered strip; only the axis differs. */
     private fun linear(horizontal: Boolean): SlotLayout {

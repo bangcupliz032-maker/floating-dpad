@@ -20,6 +20,7 @@ enum class DpadButton(
     RIGHT("keycode_right", "Right", KeyEvent.KEYCODE_DPAD_RIGHT, true),
     SELECT("keycode_select", "Select", KeyEvent.KEYCODE_DPAD_CENTER, false),
     BACK("keycode_back", "Back", KeyEvent.KEYCODE_BACK, false),
+    O("keycode_o", "O", KeyEvent.KEYCODE_O, false),
 }
 
 /** The shortlist offered in the per-button override dropdown. */
@@ -36,6 +37,7 @@ object KeyCodeCatalog {
         Entry(KeyEvent.KEYCODE_ENTER, "Enter"),
         Entry(KeyEvent.KEYCODE_NUMPAD_ENTER, "Numpad Enter"),
         Entry(KeyEvent.KEYCODE_BACK, "Back"),
+        Entry(KeyEvent.KEYCODE_O, "O"),
         Entry(KeyEvent.KEYCODE_ESCAPE, "Escape"),
         Entry(KeyEvent.KEYCODE_MENU, "Menu"),
         Entry(KeyEvent.KEYCODE_INFO, "Info"),

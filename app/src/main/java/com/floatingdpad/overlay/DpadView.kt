@@ -297,6 +297,9 @@ class DpadView(
             }
 
             DpadButton.BACK -> drawBack(canvas, cx, cy, s)
+            
+            DpadButton.O -> {
+    canvas.drawCircle(cx, cy, s * 0.75f, glyphStrokePaint)
         }
     }
 

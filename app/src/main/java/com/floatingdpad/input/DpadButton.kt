@@ -1,17 +1,12 @@
+
 package com.floatingdpad.input
 
 import android.view.KeyEvent
 
-/**
- * The six things the pad can press. The keycode each one actually sends is a
- * preference, not a constant: TiviMate builds differ on whether "select" wants
- * DPAD_CENTER or ENTER, and finding that out should not require a rebuild.
- */
 enum class DpadButton(
     val prefKey: String,
     val label: String,
     val defaultKeyCode: Int,
-    /** Holding an arrow should scroll; holding select should not re-fire. */
     val repeatable: Boolean,
 ) {
     UP("keycode_up", "Up", KeyEvent.KEYCODE_DPAD_UP, true),
@@ -20,11 +15,12 @@ enum class DpadButton(
     RIGHT("keycode_right", "Right", KeyEvent.KEYCODE_DPAD_RIGHT, true),
     SELECT("keycode_select", "Select", KeyEvent.KEYCODE_DPAD_CENTER, false),
     BACK("keycode_back", "Back", KeyEvent.KEYCODE_BACK, false),
+
+    // Tombol O untuk NFSU2
+    O("keycode_o", "O", KeyEvent.KEYCODE_O, false),
 }
 
-/** The shortlist offered in the per-button override dropdown. */
 object KeyCodeCatalog {
-
     data class Entry(val code: Int, val label: String)
 
     val entries: List<Entry> = listOf(
@@ -52,6 +48,9 @@ object KeyCodeCatalog {
         Entry(KeyEvent.KEYCODE_VOLUME_UP, "Volume Up"),
         Entry(KeyEvent.KEYCODE_VOLUME_DOWN, "Volume Down"),
         Entry(KeyEvent.KEYCODE_VOLUME_MUTE, "Mute"),
+
+        // Tambahan O
+        Entry(KeyEvent.KEYCODE_O, "O"),
     )
 
     fun labelFor(code: Int): String =

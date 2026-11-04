@@ -174,29 +174,29 @@ class DpadView(
     )
 
     private fun slotLayout(): SlotLayout {
-        if (config.collapsed) {
-            return SlotLayout(1, 1, listOf(Slot.Bubble to (0 to 0)))
-        }
-        return when (config.preset) {
-            Prefs.Preset.CROSS -> {
-                val entries = buildList<Pair<Slot, Pair<Int, Int>>> {
-                    if (!config.locked) add(Slot.Handle to (0 to 0))
-                    add(Slot.Key(DpadButton.UP) to (1 to 0))
-                    add(Slot.Collapse to (2 to 0))
-                    add(Slot.Key(DpadButton.LEFT) to (0 to 1))
-                    add(Slot.Key(DpadButton.SELECT) to (1 to 1))
-                    add(Slot.Key(DpadButton.RIGHT) to (2 to 1))
-                    add(Slot.Key(DpadButton.BACK) to (0 to 2))
-                    add(Slot.Key(DpadButton.DOWN) to (1 to 2))
-                }
-                SlotLayout(3, 3, entries)
-            }
-
-            Prefs.Preset.ROW -> linear(horizontal = true)
-            Prefs.Preset.COLUMN -> linear(horizontal = false)
-        }
+    if (config.collapsed) {
+        return SlotLayout(1, 1, listOf(Slot.Bubble to (0 to 0)))
     }
+    return when (config.preset) {
+        Prefs.Preset.CROSS -> {
+            val entries = buildList<Pair<Slot, Pair<Int, Int>>> {
+                if (!config.locked) add(Slot.Handle to (0 to 0))
+                add(Slot.Key(DpadButton.UP) to (1 to 0))
+                add(Slot.Collapse to (2 to 0))
+                add(Slot.Key(DpadButton.LEFT) to (0 to 1))
+                add(Slot.Key(DpadButton.SELECT) to (1 to 1))
+                add(Slot.Key(DpadButton.RIGHT) to (2 to 1))
+                add(Slot.Key(DpadButton.BACK) to (0 to 2))
+                add(Slot.Key(DpadButton.DOWN) to (1 to 2))
+                add(Slot.Key(DpadButton.O) to (2 to 2))
+            }
+            SlotLayout(3, 3, entries)
+        }
 
+        Prefs.Preset.ROW -> linear(horizontal = true)
+        Prefs.Preset.COLUMN -> linear(horizontal = false)
+    }
+}
     /** ROW and COLUMN pack the same ordered strip; only the axis differs. */
     private fun linear(horizontal: Boolean): SlotLayout {
         val order = buildList<Slot> {
@@ -284,24 +284,26 @@ class DpadView(
     }
 
     private fun drawGlyph(canvas: Canvas, r: RectF, button: DpadButton) {
-        val cx = r.centerX()
-        val cy = r.centerY()
-        val s = min(r.width(), r.height()) * 0.30f
-        when (button) {
-            DpadButton.UP, DpadButton.DOWN, DpadButton.LEFT, DpadButton.RIGHT ->
-                drawTriangle(canvas, cx, cy, s, button)
+    val cx = r.centerX()
+    val cy = r.centerY()
+    val s = min(r.width(), r.height()) * 0.30f
 
-            DpadButton.SELECT -> {
-                canvas.drawCircle(cx, cy, s * 0.82f, glyphStrokePaint)
-                canvas.drawCircle(cx, cy, s * 0.34f, glyphPaint)
-            }
+    when (button) {
+        DpadButton.UP, DpadButton.DOWN, DpadButton.LEFT, DpadButton.RIGHT ->
+            drawTriangle(canvas, cx, cy, s, button)
 
-            DpadButton.BACK -> drawBack(canvas, cx, cy, s)
-            
-            DpadButton.O -> {
-    canvas.drawCircle(cx, cy, s * 0.75f, glyphStrokePaint)
+        DpadButton.SELECT -> {
+            canvas.drawCircle(cx, cy, s * 0.82f, glyphStrokePaint)
+            canvas.drawCircle(cx, cy, s * 0.34f, glyphPaint)
+        }
+
+        DpadButton.BACK -> drawBack(canvas, cx, cy, s)
+
+        DpadButton.O -> {
+            canvas.drawCircle(cx, cy, s * 0.75f, glyphStrokePaint)
         }
     }
+}
 
     private fun drawTriangle(canvas: Canvas, cx: Float, cy: Float, s: Float, dir: DpadButton) {
         path.reset()

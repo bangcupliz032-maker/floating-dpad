@@ -89,7 +89,7 @@ Android Studio does both for you when it opens the project.
 ---
 
 Working on the code? [AGENTS.md](AGENTS.md) covers how it works internally, and which
-parts are load-bearing and easy to break by accident.
+parts are load-bearing and easy to break by accident...
 
 [Shizuku]: https://shizuku.rikka.app/
 [actions]: https://github.com/justin-reid/floating-dpad/actions
